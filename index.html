@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinematics Flashcards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        .card-back::-webkit-scrollbar {
+            width: 4px;
+        }
+        .card-back::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .card-back::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4 font-sans text-slate-900">
+
+    <div class="max-w-2xl w-full">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <p class="text-slate-500 font-bold tracking-widest uppercase text-sm">
+                Unit 2: Kinematics
+            </p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-200 h-2 rounded-full mb-8 overflow-hidden">
+            <div id="progress-bar" class="bg-indigo-600 h-full transition-all duration-500 ease-out" style="width: 5%"></div>
+        </div>
+
+        <!-- Card Section -->
+        <div class="relative h-96 perspective-1000 group">
+            <div id="flashcard-inner" class="relative w-full h-full transform-style-3d cursor-pointer">
+                
+                <!-- Front of Card -->
+                <div class="absolute w-full h-full backface-hidden bg-white rounded-3xl shadow-xl border border-slate-200 flex flex-col items-center justify-center p-8 text-center">
+                    <div id="card-icon-front" class="absolute top-6 left-6 text-indigo-100">
+                        <!-- Icon injected by JS -->
+                    </div>
+                    <span id="card-category" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-4 uppercase tracking-wider">
+                        Motion
+                    </span>
+                    <h2 id="card-question" class="text-2xl md:text-3xl font-semibold leading-tight text-slate-800">
+                        Loading...
+                    </h2>
+                    <p class="absolute bottom-6 text-slate-400 text-sm font-medium">
+                        Tap to reveal answer
+                    </p>
+                </div>
+
+                <!-- Back of Card -->
+                <div class="absolute w-full h-full backface-hidden bg-indigo-600 text-white rounded-3xl shadow-xl flex flex-col items-center justify-center p-8 text-center rotate-y-180 overflow-hidden">
+                    <div id="card-answer-container" class="card-back w-full max-w-md overflow-y-auto max-h-full py-4">
+                        <p id="card-answer" class="text-lg md:text-xl whitespace-pre-wrap leading-relaxed">
+                            Loading...
+                        </p>
+                    </div>
+                    <p class="absolute bottom-6 text-indigo-200 text-sm font-medium">
+                        Tap to flip back
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center justify-between mt-10">
+            <button id="prev-btn" class="p-4 bg-white rounded-full shadow-md hover:shadow-lg hover:bg-slate-50 transition-all text-slate-600 active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+
+            <div class="flex flex-col items-center">
+                <span id="counter" class="text-slate-500 font-mono text-lg">
+                    1 / 20
+                </span>
+                <button id="restart-btn" class="mt-2 text-xs flex items-center gap-1 text-indigo-600 hover:text-indigo-800 font-semibold uppercase tracking-tighter">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    RESTART
+                </button>
+            </div>
+
+            <button id="next-btn" class="p-4 bg-indigo-600 rounded-full shadow-md hover:shadow-lg hover:bg-indigo-700 transition-all text-white active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="mt-12 grid grid-cols-2 gap-4 text-center text-xs text-slate-400 uppercase tracking-widest font-bold">
+            <div class="p-3 border border-slate-200 rounded-xl">SUVAT & GRAVITY</div>
+            <div class="p-3 border border-slate-200 rounded-xl">PROJECTILE MOTION</div>
+            <div class="p-3 border border-slate-200 rounded-xl">MOTION GRAPHS</div>
+            <div class="p-3 border border-slate-200 rounded-xl">SCALARS & VECTORS</div>
+        </div>
+    </div>
+
+    <script>
+        const flashcards = [
+            {
+                category: "Scalars & Vectors",
+                question: "Compare Distance and Displacement.",
+                answer: "Distance: Scalar. The total path length traveled.\n\nDisplacement: Vector. The straight-line distance from the start point to the end point in a specific direction.",
+                icon: 'ruler'
+            },
+            {
+                category: "Scalars & Vectors",
+                question: "Compare Speed and Velocity.",
+                answer: "Speed: Scalar. Rate of change of distance.\n\nVelocity: Vector. Rate of change of displacement.",
+                icon: 'move'
+            },
+            {
+                category: "Definitions",
+                question: "Define Instantaneous Speed.",
+                answer: "The speed of an object at a specific point in time. It is found by calculating the gradient of a tangent to a distance-time graph at that point.",
+                icon: 'move'
+            },
+            {
+                category: "Definitions",
+                question: "Define Average Velocity.",
+                answer: "The total displacement divided by the total time taken.\n\nv_avg = Δs / Δt",
+                icon: 'move'
+            },
+            {
+                category: "Motion Graphs",
+                question: "What does the gradient of a Displacement-Time graph represent?",
+                answer: "The velocity of the object.\n\nPositive gradient = moving forward\nNegative gradient = moving backward\nZero gradient = stationary",
+                icon: 'layers'
+            },
+            {
+                category: "Motion Graphs",
+                question: "What does the gradient of a Velocity-Time graph represent?",
+                answer: "The acceleration of the object.\n\nA constant gradient implies constant acceleration.",
+                icon: 'layers'
+            },
+            {
+                category: "Motion Graphs",
+                question: "What does the area under a Velocity-Time graph represent?",
+                answer: "The total displacement traveled by the object.",
+                icon: 'layers'
+            },
+            {
+                category: "Motion Graphs",
+                question: "What does the area under an Acceleration-Time graph represent?",
+                answer: "The change in velocity (Δv) over that time period.",
+                icon: 'layers'
+            },
+            {
+                category: "SUVAT",
+                question: "Under what conditions can SUVAT equations be used?",
+                answer: "Only when the object is moving with constant (uniform) acceleration in a straight line.",
+                icon: 'layers'
+            },
+            {
+                category: "SUVAT",
+                question: "State the SUVAT equation linking v, u, a, and t.",
+                answer: "v = u + at\n\nWhere:\nv = final velocity\nu = initial velocity\na = acceleration\nt = time",
+                icon: 'move'
+            },
+            {
+                category: "SUVAT",
+                question: "State the SUVAT equation linking s, u, t, and a.",
+                answer: "s = ut + ½at²",
+                icon: 'move'
+            },
+            {
+                category: "SUVAT",
+                question: "State the SUVAT equation linking v, u, a, and s.",
+                answer: "v² = u² + 2as",
+                icon: 'move'
+            },
+            {
+                category: "SUVAT",
+                question: "State the SUVAT equation for displacement without acceleration.",
+                answer: "s = [(u + v) / 2]t",
+                icon: 'move'
+            },
+            {
+                category: "Gravity",
+                question: "What is the value of 'g' and its direction?",
+                answer: "g ≈ 9.81 m s⁻² (on Earth).\nIt always acts vertically downwards towards the center of the Earth.",
+                icon: 'target'
+            },
+            {
+                category: "Practical",
+                question: "How can you measure 'g' using an electromagnet and trapdoor?",
+                answer: "1. Measure height h from electromagnet to trapdoor.\n2. Release ball (timer starts).\n3. Ball hits trapdoor (timer stops).\n4. Since u=0, use h = ½gt² to calculate g = 2h / t².",
+                icon: 'target'
+            },
+            {
+                category: "Practical",
+                question: "How can you measure 'g' using light gates?",
+                answer: "Drop a card of known length L through two light gates. \n1. v₁ = L / t₁ and v₂ = L / t₂.\n2. Measure distance d between gates.\n3. Use v₂² = v₁² + 2gd to find g.",
+                icon: 'target'
+            },
+            {
+                category: "Projectiles",
+                question: "What is the golden rule for Projectile Motion?",
+                answer: "The horizontal and vertical components of motion are independent of each other.",
+                icon: 'target'
+            },
+            {
+                category: "Projectiles",
+                question: "Describe the horizontal component of a projectile (no air resistance).",
+                answer: "Horizontal velocity (v_x) is constant because there is no horizontal force/acceleration acting on the object.\n\ns_x = v_x × t",
+                icon: 'move'
+            },
+            {
+                category: "Projectiles",
+                question: "Describe the vertical component of a projectile.",
+                answer: "The object undergoes constant vertical acceleration a_y = -9.81 m s⁻². Use SUVAT equations for vertical calculations.",
+                icon: 'move'
+            },
+            {
+                category: "Projectiles",
+                question: "Describe the shape of a projectile's path and why.",
+                answer: "The path is a Parabola. This is due to constant horizontal velocity combined with constant vertical acceleration.",
+                icon: 'target'
+            }
+        ];
+
+        const icons = {
+            layers: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+            ruler: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/><path d="m4.5 13.5 2 2"/></svg>',
+            target: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+            move: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>'
+        };
+
+        let currentIndex = 0;
+        let isFlipped = false;
+
+        const innerCard = document.getElementById('flashcard-inner');
+        const questionEl = document.getElementById('card-question');
+        const answerEl = document.getElementById('card-answer');
+        const categoryEl = document.getElementById('card-category');
+        const iconContainer = document.getElementById('card-icon-front');
+        const progressBar = document.getElementById('progress-bar');
+        const counterEl = document.getElementById('counter');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+
+        function updateUI() {
+            const card = flashcards[currentIndex];
+            
+            if (isFlipped) {
+                innerCard.classList.remove('rotate-y-180');
+                isFlipped = false;
+                setTimeout(() => setCardContent(card), 200);
+            } else {
+                setCardContent(card);
+            }
+
+            const progressPercent = ((currentIndex + 1) / flashcards.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+            counterEl.textContent = `${currentIndex + 1} / ${flashcards.length}`;
+        }
+
+        function setCardContent(card) {
+            questionEl.textContent = card.question;
+            answerEl.textContent = card.answer;
+            categoryEl.textContent = card.category;
+            iconContainer.innerHTML = icons[card.icon] || icons.move;
+        }
+
+        innerCard.addEventListener('click', () => {
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                innerCard.classList.add('rotate-y-180');
+            } else {
+                innerCard.classList.remove('rotate-y-180');
+            }
+        });
+
+        nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentIndex = (currentIndex + 1) % flashcards.length;
+            updateUI();
+        });
+
+        prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentIndex = (currentIndex - 1 + flashcards.length) % flashcards.length;
+            updateUI();
+        });
+
+        restartBtn.addEventListener('click', () => {
+            currentIndex = 0;
+            updateUI();
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>
